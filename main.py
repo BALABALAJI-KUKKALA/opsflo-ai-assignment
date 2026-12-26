@@ -30,6 +30,7 @@ def main():
         print(output)
 
         log_execution(
+            user_message,
             tool_name,
             arguments,
             output,
@@ -40,6 +41,7 @@ def main():
 
     except Exception as error:
         log_execution(
+            user_message,
             tool_name,
             arguments,
             {"error": str(error)},

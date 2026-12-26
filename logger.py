@@ -1,4 +1,3 @@
-
 import json
 import os
 from datetime import datetime, timezone
@@ -6,11 +5,18 @@ from datetime import datetime, timezone
 LOG_FILE = "logs/execution_logs.json"
 
 
-def log_execution(tool_name, arguments, result, status="success"):
+def log_execution(
+    user_query,
+    tool_name,
+    arguments,
+    result,
+    status="success"
+):
     os.makedirs("logs", exist_ok=True)
 
     log_entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "user_query": user_query,
         "tool_name": tool_name,
         "arguments": arguments,
         "result": result,

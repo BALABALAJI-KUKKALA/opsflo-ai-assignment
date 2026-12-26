@@ -1,4 +1,8 @@
 
+from groq import Groq
+import os
+from dotenv import load_dotenv
+
 def calculate_downtime(hours: float, cost_per_hour: float):
     """Calculate the total cost of machine downtime."""
 
@@ -23,14 +27,28 @@ def estimate_repair_cost(parts_cost: float, labor_cost: float):
     }
 
 
+
+load_dotenv(override=True)
+
+
 def generate_summary(report_text: str):
-    """Generate a simple maintenance report summary."""
+    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-    summary = report_text.strip()
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[
+            {
+                "role": "system",
+                "content": "You are a maintenance report assistant. Summarize reports in 2-3 simple, clear sentences. Include the problem, action taken, and current status."
+            },
+            {
+                "role": "user",
+                "content": report_text
+            }
+        ],
+        temperature=0.3
+    )
 
-    if len(summary) > 200:
-        summary = summary[:197] + "..."
+    summary = response.choices[0].message.content.strip()
 
-    return {
-        "summary": summary
-    }
+    return {"summary": summary}

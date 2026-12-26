@@ -52,6 +52,7 @@ if st.button("Process Request", type="primary"):
                         output = execute_tool(tool_name, arguments)
 
                     log_execution(
+                        user_message,
                         tool_name,
                         arguments,
                         output,
@@ -66,6 +67,7 @@ if st.button("Process Request", type="primary"):
                 except Exception as error:
 
                     log_execution(
+                        user_message,
                         tool_name,
                         arguments,
                         {"error": str(error)},

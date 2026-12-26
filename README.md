@@ -1,16 +1,20 @@
-
-# OpsFlo AI - Structured Tool Calling System
+# OpsFlo AI – Structured Tool Calling System
 
 ## 1. Project Overview
 
-This project implements an AI-powered maintenance tool calling system using Python and Groq API.
+OpsFlo AI is an AI-powered maintenance assistant built using Python, Groq API, and Streamlit.
 
-The AI understands user maintenance requests and automatically selects the appropriate Python function. The selected function executes with validated arguments and returns a structured result.
+The system understands maintenance-related user requests and automatically selects the appropriate Python function using AI-based structured tool calling.
+
+It extracts the required arguments, validates them using Pydantic, executes the selected function, and returns structured results.
+
+The application also generates AI-powered maintenance report summaries and maintains execution logs.
 
 ## 2. Technologies Used
 
 - Python
 - Groq API
+- Streamlit
 - Pydantic
 - Python-dotenv
 - JSON
@@ -22,9 +26,12 @@ The AI understands user maintenance requests and automatically selects the appro
 - Automatic argument extraction
 - Input validation using Pydantic
 - Safe Python function execution
+- AI-powered maintenance report summarization
 - Execution logging
 - Error handling
 - JSON-based log storage
+- Streamlit web interface
+- Cloud deployment using Render
 
 ## 4. Available Tools
 
@@ -37,6 +44,7 @@ Formula:
 Total Cost = Hours × Cost Per Hour
 
 Example:
+
 5 hours × ₹2000 = ₹10000
 
 ### Estimate Repair Cost
@@ -48,11 +56,17 @@ Formula:
 Total Repair Cost = Parts Cost + Labor Cost
 
 Example:
+
 ₹5000 + ₹3000 = ₹8000
 
 ### Generate Summary
 
-Generates a short summary from a maintenance report.
+Uses the Groq API to generate a short, meaningful summary of a maintenance report.
+
+The summary identifies:
+- Problem
+- Action taken
+- Current status
 
 ## 5. Project Structure
 
@@ -62,27 +76,31 @@ opsflo-ai-assignment/
 ├── logs/
 │   └── execution_logs.json
 │
+├── app.py
 ├── main.py
 ├── functions.py
 ├── schemas.py
 ├── llm_handler.py
 ├── executor.py
 ├── logger.py
+├── test.py
 ├── test_executor.py
 ├── test_functions.py
 ├── test_schemas.py
 ├── test_tool_calling.py
 ├── requirements.txt
 ├── README.md
-└── .env
+└── .gitignore
 ```
+
+The `.env` file is created locally and is not uploaded to GitHub.
 
 ## 6. Installation
 
 Clone the repository:
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/BALABALAJI-KUKKALA/opsflo-ai-assignment.git
 ```
 
 Open the project folder:
@@ -123,6 +141,14 @@ Never upload your actual API key to GitHub.
 
 ## 8. Run the Application
 
+### Streamlit Web Application
+
+```bash
+streamlit run app.py
+```
+
+### Command-Line Application
+
 ```bash
 python main.py
 ```
@@ -155,23 +181,28 @@ python test_executor.py
 python test_tool_calling.py
 ```
 
+These tests verify function execution, input validation, error handling, and AI-based tool selection.
+
 ## 10. Execution Logging
 
-Every successful or failed tool execution is recorded in:
+Tool execution details are recorded in:
 
 ```text
 logs/execution_logs.json
 ```
 
-The log contains:
+Each log entry contains:
 
 - Timestamp
-- Tool name
-- Arguments
+- Original user request
+- Selected tool name
+- Tool arguments
 - Execution result
 - Execution status
 
-## 11. Error Handling
+Both successful and failed tool executions are recorded.
+
+## 11. Error Handling and Validation
 
 The system validates tool arguments using Pydantic.
 
@@ -180,6 +211,7 @@ It rejects:
 - Negative downtime hours
 - Negative repair costs
 - Missing required arguments
+- Invalid input values
 - Unknown tool names
 
 ## 12. Security
@@ -188,3 +220,16 @@ It rejects:
 - Tool arguments are validated before execution.
 - Only predefined Python functions can be executed.
 - The system does not execute AI-generated Python code.
+
+## 13. Deployment
+
+The Streamlit application is deployed using Render.
+
+**Live Application:**
+
+https://opsflo-ai-assignment.onrender.com
+
+**GitHub Repository:**
+
+https://github.com/BALABALAJI-KUKKALA/opsflo-ai-assignment
+
