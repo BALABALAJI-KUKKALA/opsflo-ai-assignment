@@ -35,6 +35,15 @@ if st.button("Process Request", type="primary"):
                 result = get_tool_call(user_message)
 
             if result["tool_name"] is None:
+
+                log_execution(
+                    user_message,
+                    None,
+                    {},
+                    {"message": result["message"]},
+                    status="no_tool"
+                )
+
                 st.info(result["message"])
 
             else:
