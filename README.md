@@ -233,3 +233,20 @@ https://opsflo-ai-assignment.onrender.com
 
 https://github.com/BALABALAJI-KUKKALA/opsflo-ai-assignment
 
+## Documentation and Sample Outputs
+
+### Sample Inputs and Outputs
+The `outputs/` folder contains example maintenance requests and their expected results.
+
+- `outputs/sample_inputs.json`
+- `outputs/sample_outputs.json`
+
+### Project Documentation
+The `documentation/` folder contains additional project details.
+
+- `documentation/assumptions.md` – Project assumptions and requirements.
+- `documentation/tradeoffs.md` – Technology choices and their trade-offs.
+- `documentation/production_improvements.md` – Possible improvements for production use.
+- `documentation/architecture.md` – System architecture and execution workflow.
+
+These documents explain the design decisions, system workflow, limitations, and future improvements.

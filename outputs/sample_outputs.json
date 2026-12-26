@@ -1,0 +1,40 @@
+[
+  {
+    "scenario": "Valid downtime calculation",
+    "tool_name": "calculate_downtime",
+    "status": "success",
+    "result": {
+      "hours": 5,
+      "cost_per_hour": 2000,
+      "total_downtime_cost": 10000
+    }
+  },
+  {
+    "scenario": "Valid repair cost calculation",
+    "tool_name": "estimate_repair_cost",
+    "status": "success",
+    "result": {
+      "parts_cost": 5000,
+      "labor_cost": 3000,
+      "total_repair_cost": 8000
+    }
+  },
+  {
+    "scenario": "Maintenance report summarization",
+    "tool_name": "generate_summary",
+    "status": "success",
+    "result": {
+      "summary": "The machine stopped because the motor overheated. The maintenance team replaced the damaged component and tested the machine. It is now working normally."
+    }
+  },
+  {
+    "scenario": "Negative downtime validation",
+    "status": "validation_error",
+    "expected_behavior": "Reject negative downtime hours."
+  },
+  {
+    "scenario": "Unrelated question",
+    "status": "no_tool_call",
+    "expected_behavior": "Do not select a maintenance tool for unrelated questions."
+  }
+]

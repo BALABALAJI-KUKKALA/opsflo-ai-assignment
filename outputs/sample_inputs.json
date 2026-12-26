@@ -1,0 +1,23 @@
+
+[
+  {
+    "scenario": "Valid downtime calculation",
+    "user_input": "Calculate downtime cost for 5 hours at 2000 rupees per hour."
+  },
+  {
+    "scenario": "Valid repair cost calculation",
+    "user_input": "Estimate repair cost with parts cost 5000 rupees and labor cost 3000 rupees."
+  },
+  {
+    "scenario": "Maintenance report summarization",
+    "user_input": "Generate a summary of this maintenance report: The factory machine stopped due to motor overheating. The maintenance team replaced the damaged component and tested the machine. It is now working normally."
+  },
+  {
+    "scenario": "Negative downtime validation",
+    "user_input": "Calculate downtime cost for -5 hours at 2000 rupees per hour."
+  },
+  {
+    "scenario": "Unrelated question",
+    "user_input": "What is the capital of India?"
+  }
+]
